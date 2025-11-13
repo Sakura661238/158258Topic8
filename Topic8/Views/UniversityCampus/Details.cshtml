@@ -1,0 +1,47 @@
+﻿@model Topic8.Models.UniversityCampus
+
+@{
+    ViewBag.Title = "Campus Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Campus Details</h2>
+
+<div>
+    <h4>UniversityCampus</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.Name)</dt>
+        <dd>@Html.DisplayFor(model => model.Name)</dd>
+    </dl>
+
+    <!-- Display the current list of students in the campus -->
+    <h4>The students of this campus</h4>
+    @if (Model.Students != null && Model.Students.Any())
+    {<!-- Check if there are any students -->
+        <table class="table">
+            <tr>
+                <th>Student's Name</th>
+                <th>Student's Address</th>
+                <th>Operation</th>
+            </tr>
+            @foreach (var student in Model.Students)
+            {
+                <tr>
+                    <td>@student.Name</td>
+                    <td>@student.Address</td>
+                    <td>@Html.ActionLink("Check the students", "Details", "Student", new { id = student.ID }, null)</td>
+                </tr>
+            }
+        </table>
+    }
+    else
+    {
+        <p>There are no students on this campus at the moment.</p>
+    }
+</div>
+<p>
+    @Html.ActionLink("Edit the campus", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Return to the list", "Index") |
+    @Html.ActionLink("Add students", "Create", "Student") <!-- Go to the page for adding students -->
+</p>

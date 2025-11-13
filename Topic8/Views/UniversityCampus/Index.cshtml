@@ -1,0 +1,31 @@
+﻿@model IEnumerable<Topic8.Models.UniversityCampus>
+
+@{
+    ViewBag.Title = "Campus List"; // Page Title
+    Layout = "~/Views/Shared/_Layout.cshtml"; // Reference shared layout (default navigation bar)
+}
+
+<h2>Campus List</h2>
+
+<p>
+    @Html.ActionLink("Create a new campus", "Create") <!-- Go to the form page for creating the campus. -->
+</p>
+<table class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(model => model.Name)</th> <!-- Display the name of the model attribute -->
+        <th>Operation</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {<!-- Traverse all the campuses -->
+<tr>
+    <td>@Html.DisplayFor(modelItem => item.Name)</td> <!-- Display the name of the campus -->
+    <td>
+        @Html.ActionLink("View Details", "Details", new { id = item.ID }) | <!-- View Details -->
+        @Html.ActionLink("Edit", "Edit", new { id = item.ID }) | <!-- Edit -->
+        @Html.ActionLink("Delete", "Delete", new { id = item.ID }) <!-- Delete -->
+    </td>
+</tr>
+    }
+
+</table>
